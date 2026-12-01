@@ -2,6 +2,23 @@
 
 Registro por fecha de lo hecho en cada sesión. El estado actual está en `docs/ESTADO.md`; lo que falta, en `docs/PENDIENTES.md`.
 
+## 2026-12-01 — Repo compartido con un amigo para revisión externa
+
+### Hecho
+
+- Se subieron los dos PDFs del informe del 2.º parcial que estaban sin commitear: `Informe_2doParcial_P4.pdf` (actualizado) y `Aguilar_Tullo_Velazquez_P4_23_11_26.pdf` (versión entregada el 23/11). Antes se buscó en su texto (`pdftotext`) las cadenas de `credenciales.h`, IPs, tokens y teléfonos: nada.
+- **`docs/REVISION.md` reescrito** para cualquier revisor (Codex, Claude, Cursor o una persona), no solo para Codex. Contexto al día: radar FM02B ya integrado (115200, `0x0001`/`0x01F4`), Store and Forward GPRS → WiFi → SD, PC y página, 7 días al 98 %, ensayos del 7–10/12 y final del 14/12. Aclara que falta `credenciales.h` a propósito y que el PDF del esquemático y la BOM están desactualizados. Pide terminar con 5 prioridades antes de la final.
+- Para compartir: el enlace del repo (público) y, al revisor, "seguí `docs/REVISION.md`".
+
+### Observaciones
+
+- El control de credenciales del diff de `REVISION.md` coincidió con "FIUNA": es el nombre de una red WiFi de `credenciales.h`, pero aquí es el nombre de la facultad (ya estaba en 13 archivos). No hubo filtración. Conviene revisar el diff **antes** de encadenar commit y push.
+
+### Commits
+
+- `bf47f35` Informe 2P: PDF actualizado y versión entregada del 23/11
+- `e525a93` REVISION.md: contexto actualizado para revisores externos
+
 ## 2026-11-28 — Nota del 2.º parcial, plan hasta la final y datos de la estación
 
 ### Hecho

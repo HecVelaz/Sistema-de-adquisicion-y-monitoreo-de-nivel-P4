@@ -1,4 +1,4 @@
-# Estado del proyecto — 2026-11-28
+# Estado del proyecto — 2026-12-01
 
 Foto del estado actual. Se reescribe al cerrar cada sesión (`/cerrar`); la historia está en `docs/BITACORA.md`.
 
@@ -67,4 +67,5 @@ Foto del estado actual. Se reescribe al cerrar cada sesión (`/cerrar`); la hist
 ## Documentación
 
 - Guía de armado: `P4_2doParcial/Guia_conexion_radar_FM02B.md/.pdf`. Plan de ensayos: `P4_2doParcial/Plan_de_ensayos.md` (todavía sin el de velocidad; está en el anexo A de la estructura).
+- Revisión externa: `docs/REVISION.md` (prompt al día; el repo se compartió el 1/12 con un amigo para que lo revise).
 - Datos privados fuera del repo (en `.gitignore`): planillas de notas, `prom.png`, capturas con datos de terceros.

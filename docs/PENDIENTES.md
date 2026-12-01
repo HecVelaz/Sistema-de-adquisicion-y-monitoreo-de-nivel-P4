@@ -29,6 +29,10 @@ Calendario día por día hasta el 14/12: `documentos/Reportes/P4_Final/Pendiente
 15. Presentación (~16 diapositivas + respaldo), dos ensayos cronometrados, respuestas a preguntas probables, video de respaldo en pendrive y Drive.
 16. Cierre del repo: README, ESTADO, bitácora (incluida la sesión del 23/11, que no tiene entrada); revisar que no haya credenciales ni datos privados en el diff.
 
+## Revisión externa
+
+- Si llega la revisión del amigo (hecha con `docs/REVISION.md`): pasar los hallazgos críticos a esta lista antes de los ensayos del 7/12.
+
 ## Si sobra tiempo
 
 17. Regenerar desde KiCad el esquemático PDF de `planos/` y el BOM `.csv`; `ERC.rpt` (faltan PWR_FLAG) y `DRC.rpt` viejo.
