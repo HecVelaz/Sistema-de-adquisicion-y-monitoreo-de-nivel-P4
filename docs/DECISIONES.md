@@ -66,12 +66,19 @@ Electrónica (integración + consumo/autonomía), Firmware (Store and Forward co
 
 ### Comunicación (decisiones del usuario)
 
-- **PHP por el módem GPRS y, si no hay `OK`, por WiFi**; si fallan los dos, cola en la SD. Motivo: que el dato llegue al servidor aunque no haya WiFi. Riesgo aceptado: si el módem insertó pero su `OK` se perdió, el WiFi duplica (se detecta por la hora).
+- ~~**PHP por el módem GPRS y, si no hay `OK`, por WiFi**; si fallan los dos, cola en la SD. Motivo: que el dato llegue al servidor aunque no haya WiFi. Riesgo aceptado: si el módem insertó pero su `OK` se perdió, el WiFi duplica (se detecta por la hora).~~ Invertida el 2026-12-05 (ver abajo).
 - **WiFi para la PC y la página**: el módem solo hace HTTP a un servidor y GitHub exige HTTPS.
 - **Lectura completa a la PC por UDP broadcast** (sin cola ni reintento: la SD tiene todo). Se descartó Tailscale (no corre en la ESP32) y, por ahora, MQTT.
 - **Lista de redes WiFi** en orden de preferencia (FIUNA primero, para estar en la misma red que la PC); no un portal de configuración.
 - **Página de monitoreo en GitHub Pages, en este repo**, alimentada **directo por la ESP32** (`repository_dispatch` → Action → `datos.json` en la rama `datos`), no con la PC como puente, para que no dependa de la PC. Se descartó leer la BD con Actions porque la velocidad no está en la BD. La rama `datos` se reescribe con `--force` (un solo commit) para que el repo no crezca.
 - **Token de GitHub *fine-grained***, solo este repo, Contents: Read and write; solo en `credenciales.h`. Vence el 2027-01-19.
+
+## 2026-12-05
+
+### Comunicación y firmware (decisiones del usuario)
+
+- **PHP por WiFi primero y, si no hay red o no llega el `OK`, por el módem GPRS**; si fallan los dos, cola en la SD. Sigue el mismo riesgo de duplicado, al revés (WiFi insertó y su `OK` se perdió → el módem duplica). Para probar solo el módem: `-DSOLO_MODEM=1`.
+- **Placa cargada con medición cada 2 min** (en lugar de 5) para perder menos datos cuando se reinicia. Es solo una opción de compilación (`INTERVALO_MEDICION_MIN=2`); el valor por defecto del código sigue en 5.
 
 ## Movido desde CLAUDE.md (2026-11-21)
 

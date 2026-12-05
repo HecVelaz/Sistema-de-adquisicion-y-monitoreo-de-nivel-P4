@@ -4,7 +4,7 @@ Reglas para `Software/Firmware_Final/` y `Software/Firmware_Pruebas/`. Las regla
 
 ## Proyectos
 
-- `Firmware_Final/` — **firmware de producción** (PlatformIO + ESP-IDF, env `freenove_esp32_s3_wroom`). `src/main.c` + componentes en `components/{reloj,sdcard,sensor_rs485,modem_dtu,wifi_envio,led}`. El PHP va por el módem GPRS (respaldo WiFi); la PC y la página, por WiFi.
+- `Firmware_Final/` — **firmware de producción** (PlatformIO + ESP-IDF, env `freenove_esp32_s3_wroom`). `src/main.c` + componentes en `components/{reloj,sdcard,sensor_rs485,modem_dtu,wifi_envio,led}`. El PHP va por WiFi (respaldo módem GPRS); la PC y la página, por WiFi.
 - `Firmware_Pruebas/` — pruebas aisladas por módulo (se comenta/descomenta en `main/main.c`). API distinta a la final; no reutilizar sin revisar.
 
 ## Comandos
@@ -25,7 +25,7 @@ cd Software/Firmware_Final        # o Software/Firmware_Pruebas
 ## Flujo del firmware final
 
 1. `app_main`: init RTC → SD → sensor (hace una lectura de descarte) → módem DTU (espera 3 s) → WiFi (espera hasta 15 s, no bloquea si no hay red) → LED; crea `envio_mutex` y `task_pendientes` (prio 4, stack 8192).
-2. Loop: lee RTC, espera al próximo slot (**cada 5 min**), toma un **id correlativo** de la NVS (`id_siguiente`, sobrevive a reinicios), lee sensor hasta 3 intentos (`sensor_rs485_leer`: distancia, señal, velocidad y estado), `timestamp = epoch(RTC) + 3*3600` (RTC en hora local PY UTC-3 → se convierte a UTC), guarda siempre la línea completa en `/sdcard/datos.csv`, manda la línea completa a la PC (UDP), envía `d=<epoch>,<distancia>` (`-1` si falló) al PHP con `envio_php` (**módem GPRS primero; si no hay `OK`, WiFi**); si los dos fallan, agrega a `/sdcard/temp.csv`; por último manda la línea a GitHub (página).
+2. Loop: lee RTC, espera al próximo slot (**cada 5 min**), toma un **id correlativo** de la NVS (`id_siguiente`, sobrevive a reinicios), lee sensor hasta 3 intentos (`sensor_rs485_leer`: distancia, señal, velocidad y estado), `timestamp = epoch(RTC) + 3*3600` (RTC en hora local PY UTC-3 → se convierte a UTC), guarda siempre la línea completa en `/sdcard/datos.csv`, manda la línea completa a la PC (UDP), envía `d=<epoch>,<distancia>` (`-1` si falló) al PHP con `envio_php` (**WiFi primero si está conectado; si no hay red o `OK`, módem GPRS**); si los dos fallan, agrega a `/sdcard/temp.csv`; por último manda la línea a GitHub (página).
 3. `task_pendientes`: cada 5 s, si faltan >35 s al próximo slot (no exige WiFi), toma el primer pendiente FIFO, lo envía (mutex con 1 s de espera) y si hay `OK` reescribe `temp.csv` sin esa línea.
 
 ## Particularidades que hay que conocer

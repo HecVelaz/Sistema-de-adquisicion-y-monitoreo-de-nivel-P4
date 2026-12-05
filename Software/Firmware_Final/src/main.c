@@ -111,28 +111,34 @@ static void formatear_linea(char *linea, size_t tam, uint32_t epoch, uint32_t id
 }
 
 // ======================================================
-// ENVIO AL PHP: MODEM GPRS Y, SI FALLA, WIFI
-// El modem no depende de la red WiFi del lugar. Si los dos fallan, el
-// dato queda en temp.csv y la tarea de pendientes lo reintenta igual.
-// (Si el modem inserto pero su "OK" no llego, el WiFi lo duplica:
+// ENVIO AL PHP: WIFI Y, SI FALLA, MODEM GPRS
+// Si hay WiFi se usa primero; si no hay red o no llega el "OK", el modem
+// (no depende de la red del lugar). Si los dos fallan, el dato queda en
+// temp.csv y la tarea de pendientes lo reintenta igual.
+// (Si el WiFi inserto pero su "OK" no llego, el modem lo duplica:
 // se detecta por la hora, los intervalos son fijos.)
 // Llamar con envio_mutex tomado.
 // ======================================================
 
+// Prueba del modem: compilar con -DSOLO_MODEM=1 para no usar el WiFi
+#ifndef SOLO_MODEM
+#define SOLO_MODEM 0
+#endif
+
 static bool envio_php(uint32_t timestamp, float nivel)
 {
-    if (dtu_send_level(timestamp, nivel))
-    {
-        return true;
-    }
-
+#if !SOLO_MODEM
     if (wifi_conectado())
     {
-        ESP_LOGW(TAG, "Modem sin OK. Reintentando por WiFi");
-        return wifi_send_level(timestamp, nivel);
+        if (wifi_send_level(timestamp, nivel))
+        {
+            return true;
+        }
+        ESP_LOGW(TAG, "WiFi sin OK. Reintentando por modem");
     }
+#endif
 
-    return false;
+    return dtu_send_level(timestamp, nivel);
 }
 
 // ======================================================
@@ -191,8 +197,8 @@ static void task_pendientes(void *pv)
         uint32_t ts;
         float nivel;
 
-        // Lejos del proximo slot y si hay algo en la cola (el modem no
-        // depende del WiFi: se intenta siempre)
+        // Lejos del proximo slot y si hay algo en la cola (sin WiFi va
+        // por el modem: se intenta siempre)
         if (reloj_now(&dt) &&
             reloj_segundos_hasta_proximo_slot(&dt) > MARGEN_BG_SLOT_S &&
             sdcard_read_first_pending(&ts, &nivel))
@@ -270,7 +276,7 @@ void app_main(void)
     }
 #endif
 
-    ESP_LOGI(TAG, "Iniciando sistema: PHP por modem GPRS (respaldo WiFi), PC y pagina por WiFi");
+    ESP_LOGI(TAG, "Iniciando sistema: PHP por WiFi (respaldo modem GPRS), PC y pagina por WiFi");
 
     reloj_init();
     sdcard_init();

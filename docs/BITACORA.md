@@ -2,6 +2,34 @@
 
 Registro por fecha de lo hecho en cada sesión. El estado actual está en `docs/ESTADO.md`; lo que falta, en `docs/PENDIENTES.md`.
 
+## 2026-12-05 — Firmware WiFi primero + módem de respaldo, cada 2 min
+
+### Hecho
+
+- Se cargó en la placa (por USB, `/dev/ttyACM*`) el cambio de `main.c` que estaba sin commitear: **PHP por WiFi primero y, si falla, por el módem GPRS** (`envio_php`), con la opción `-DSOLO_MODEM=1` para probar solo el módem. `Software/CLAUDE.md` describe el flujo nuevo.
+- Intervalo: primero 1 min, después **2 min** (el usuario lo pidió para perder menos datos en los reinicios). Una carga intermedia con 3 min se cortó; probablemente quedó grabada y corrió algunos ciclos (los id saltaron de 3454 a 3459).
+- Comprobado por el puerto serie: conecta a "FIUNA" (RSSI −56/−60 dBm), sincroniza el RTC por NTP y se alinea con los slots. Slot 14:30:00 (id 3459): SD ✓, PC ✓, **PHP HTTP 200 OK por WiFi**, página ✓.
+- **El radar no respondió** en ningún intento ("Sin respuesta del radar (reg 0x0001)") → se envió `-1`. Hay que revisar los 12 V y el RS485 (J3).
+- El módem no se probó: con WiFi presente no se usa el respaldo.
+
+### Observaciones
+
+- Al abrir el puerto serie con pyserial (DTR/RTS) la placa quedó en **modo descarga** ("waiting for download"). Sale con `esptool --after watchdog_reset`; después el puerto cambia de número (`ttyACM0` ↔ `ttyACM1`). Para leer el log sin reiniciarla: abrir con DTR y RTS en falso antes de `open()`.
+- En la sesión se respondió en inglés por error; el idioma del proyecto es español.
+
+### Comandos útiles
+
+```bash
+cd Software/Firmware_Final
+PLATFORMIO_BUILD_FLAGS=-DINTERVALO_MEDICION_MIN=2 pio run -t upload --upload-port /dev/ttyACM0
+# Si quedó en modo descarga
+python ~/.platformio/packages/tool-esptoolpy/esptool.py --chip esp32s3 --port /dev/ttyACM0 --after watchdog_reset read_mac
+```
+
+### Commits
+
+- Ver el commit de cierre de esta fecha (firmware + notas).
+
 ## 2026-12-01 — Repo compartido con un amigo para revisión externa
 
 ### Hecho
