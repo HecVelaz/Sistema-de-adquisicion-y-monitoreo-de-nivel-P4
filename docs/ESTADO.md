@@ -1,72 +1,65 @@
-# Estado del proyecto — 2026-12-05
+# Estado del proyecto — 2026-12-22
 
 Foto del estado actual. Se reescribe al cerrar cada sesión (`/cerrar`); la historia está en `docs/BITACORA.md`.
 
 ## Contexto
 
-- P3 terminado (línea de base). P4 1.er parcial: 46/50. **2.º parcial entregado; promedio de proceso 74 % → derecho a final.**
-- **Final: lunes 14/12/2026** — presentación + informe final (confirmar con los profesores formato, duración, si el informe se entrega ese día y si se permite demo en vivo).
-- **Del 30/11 al 4/12 el equipo está con el robot de Robótica 1 y 2**: los ensayos van del **7/12 al 10/12**; informe y presentación, del 11/12 al 13/12.
-- Plan día por día: `documentos/Reportes/P4_Final/Pendientes_hasta_14_12.pdf`. Estructura de la presentación y ensayo de velocidad: `P4_Final/Estructura_presentacion_final.md`.
-- Informe del 2.º parcial: `documentos/Reportes/P4_2doParcial/Informe_2doParcial_P4.pdf` (fuente `latex_informe_2P/`). Material del 1.er parcial: `P4_1erParcial/`.
+- P3 terminado (línea de base). P4: 1.er parcial 46/50; 2.º parcial entregado; promedio de proceso 74 % → derecho a final.
+- **Presentación final: miércoles 23/12/2026.** Las fechas "14/12" de documentos anteriores son el plan viejo.
+- **Los ensayos previstos para el 7–10/12 no se hicieron** (confirmado por el equipo el 22/12). En el repo tampoco están el informe final ni las diapositivas.
 
-## Estación en el banco (FIUNA)
+## Por dónde empezar
 
-- **5/12: recargada** con WiFi primero + módem de respaldo y **medición cada 2 min** (id 3459 a las 14:30). Antes funcionó sola del 20/11 al 5/12 con 5 min.
-- **El 5/12 el radar no respondía** (se envía `-1`): revisar 12 V y RS485 en J3 antes de seguir midiendo.
-- **Prueba de 7 días (20/11 22:00 → 27/11 22:00): 98,0 % según la página** (1975 de 2016; umbral 95 %). La cifra real sale de la microSD y la BD (copiar `datos.csv` el 7/12).
-- 24 huecos de 10–60 min en la página y 31 ids que no llegaron; 0 duplicados. Falta ver si están en la SD.
-- Distancia 0,871–0,881 m, salvo el **27/11 15:05–21:35 (~1,04 m)**: averiguar si alguien tocó el balde o el radar.
-- Desde casa no se puede leer la microSD; sí la copia de la página (`datos.json` de la rama `datos`, comando en la bitácora del 28/11).
+| Para… | Leer |
+| --- | --- |
+| Entender el sistema | `README.md` |
+| Preparar la presentación | `documentos/Reportes/P4_Final/Estructura_presentacion_final.md` |
+| Texto y figuras para reutilizar | `documentos/Reportes/P4_2doParcial/Informe_2doParcial_P4.pdf` (fuente `latex_informe_2P/`) |
+| Armar y cablear | `documentos/Reportes/P4_2doParcial/Guia_conexion_radar_FM02B.pdf` |
+| Procedimiento de los ensayos | `documentos/Reportes/P4_2doParcial/Plan_de_ensayos.md` |
+| Alcance y porqués | `docs/DECISIONES.md` |
+| Datos medidos | `documentos/Evidencias_Pruebas/datos/lecturas_pagina_20nov_06dic.csv` |
+
+## Resultados de los ensayos
+
+| Ensayo | Umbral | Resultado registrado | Situación |
+| --- | --- | --- | --- |
+| Disponibilidad 7 días (20/11 22:00 → 27/11 22:00) | ≥ 95 % | **98,0 %** (1975 de 2016), 0 duplicados | Cumple según la página; falta cruzar con SD y BD |
+| Autonomía con UPS (5/12 14:34 → 6/12 06:44) | — | **≥ 16 h 10 min**, 486 de 486 lecturas (cada 2 min) | Falta saber si terminó por batería y qué cargas tenía |
+| Repetibilidad, blanco quieto (449 lecturas) | — | Media 0,943 m, desviación 2,1 mm | No reemplaza la exactitud |
+| Exactitud sobre agua | ≤ ±10 mm | 1 altura en seco | **No se hizo** (4 alturas × 10 lecturas) |
+| Cortes de red | ≥ 10, 0 perdidos / 0 duplicados | 1 corte, 0 / 0 | **No se completó** (faltan ≥ 9) |
+| Cortes de energía | ≥ 10, 0 perdidos / 0 duplicados | — | **No se hizo** |
+| Respaldo por módem (con el firmware del 5/12) | — | — | **Sin probar** |
+| Consumo | — | Radar 126 mA a 12 V (~1,5 W) | Faltan ESP32 y módem |
+| Velocidad | ≤ 0,05 m/s o ≤ 10 % | — | **No se hizo** |
+
+En la presentación, lo no hecho va como pendiente o trabajo futuro, sin números.
+
+## Estación
+
+- **Apagada a propósito** desde después del 6/12 06:44 (último dato, id 3946). La página muestra CAÍDA: es lo esperado.
+- **Para encenderla** (demo): 12 V en J2 (radar), 12 V aparte al módem, 5 V en J9 o J4 (nunca los dos). Con WiFi, la primera lectura sale en el siguiente minuto par. Si no arranca, botón RESET.
+- Firmware cargado: el del 5/12, WiFi primero + módem de respaldo, **medición cada 2 min** (el código por defecto compila con 5 min).
+- Al arrancar el 5/12 el radar no respondió en los primeros intentos y después midió normal; no se registró la causa. Probarlo con tiempo.
+- Huecos conocidos en la página: 1/12 12:55–20:55, 1/12 22:05 – 2/12 12:13, 2/12 12:20–15:54 y 2/12 17:02 – 5/12 14:22. Distancia anómala: 27/11 15:05–21:35 (~1,04 m), sin explicación registrada.
 
 ## Radar FM02B
 
 - Firmware en J3 (115200, dirección 1). `0x0001` = distancia en mm; velocidad `0x01F4` (filtrada, × 0,001 m/s).
-- **Señal 15–23 dB** (el manual pide > 30). Todavía no se midió la exactitud **sobre agua**.
-- Velocidad: 0,000 en el banco salvo picos aislados de ±0,16–0,22 m/s. **Sin validar**: falta el ensayo con agua en movimiento.
-- Consumo 126 mA a 12 V (~1,5 W), sin modo de reposo.
-- Configuración (Bluetooth): calibración −46 mm, potencia de nivel 7 (mínima), sensibilidad 5.
+- Señal 15–23 dB (el manual pide > 30). Velocidad: con el blanco quieto da picos de ±0,15–0,27 m/s.
+- Configuración (Bluetooth): calibración −46 mm, potencia de nivel 7 (mínima), sensibilidad 5. Sin modo de reposo.
 - No hay datasheet oficial de la versión exacta; los tres PDFs de `P4_2doParcial/` son la referencia.
 
 ## Placa V3
 
-- Conectores: **J2** jack 12 V (solo radar) · **J9** USB-C o **J4** jack 5 V (ESP32) · **J3** radar (1 +12 V, 2 A, 3 B, 4 GND) · **J8** módem DTU (A/B; el módem toma 12 V aparte).
-- Tras cargar firmware o abrir el puerto serie a veces queda en modo descarga: **botón RESET** o `esptool --after watchdog_reset` (comando en la bitácora del 5/12).
-- Esquemático PDF de `Hardware/V3_Estacion_Nivel/planos/` y BOM `.csv` **desactualizados**; el `.kicad_pcb` y los `.kicad_sch` son los correctos.
-- Pila BT1 del DS3231 sin verificar (el NTP corrige la hora al arrancar).
+- Conectores: **J2** jack 12 V · **J9** USB-C o **J4** jack 5 V (ESP32) · **J3** radar (1 +12 V, 2 A, 3 B, 4 GND) · **J8** módem DTU (A/B).
+- Tras cargar firmware o abrir el puerto serie a veces queda en modo descarga: **RESET** o `esptool --after watchdog_reset` (bitácora del 5/12).
+- Esquemático PDF de `planos/` y BOM `.csv` **desactualizados**; valen el `.kicad_pcb` y los `.kicad_sch`. Pila BT1 del DS3231 sin verificar.
 
-## Comunicación (firmware `Software/Firmware_Final`)
+## Comunicación, página y base de datos
 
-| Destino | Por dónde | Si falla |
-| --- | --- | --- |
-| PHP del servidor (`d=<epoch>,<distancia>`) | **WiFi** (si está conectado) | Módem GPRS; si no, cola en la SD |
-| PC (línea completa, con velocidad) | WiFi, UDP broadcast :5005 | solo SD |
-| Página GitHub Pages (línea completa) | WiFi, HTTPS (`repository_dispatch`) | solo SD y PC |
-| SD `datos.csv` (`epoch,id,distancia,velocidad,señal,estado`) | — | — |
-
-- Credenciales, URL, IP de la PC y token: solo en `credenciales.h`. Módem: `Software/Moden/Moden.md`.
-- Página: https://hecvelaz.github.io/Sistema-de-adquisicion-y-monitoreo-de-nivel-P4/ (30 días). **Token de GitHub vence el 2027-01-19.**
-- `leer_radar_pc.py` lee el radar con un adaptador USB–RS485 (exactitud y velocidad; `--intervalo 0.2`). Modo banco (`-DMODO_BANCO`): cada 2 s a la PC.
-
-## Ensayos
-
-| Ensayo | Resultado | Falta (fecha prevista) |
-| --- | --- | --- |
-| Disponibilidad 7 días | 98,0 % (página) | Confirmar con SD y BD (7/12) |
-| Exactitud | 1 altura en seco | 4 alturas × 10 lecturas sobre agua (7/12) |
-| Cortes de red | 1 de ≥ 10, 0 perdidos, 0 duplicados | 9 más, incluido WiFi caído → respaldo por módem (8/12) |
-| Cortes de energía | — | ≥ 10, incluso durante la escritura en la SD (8/12) |
-| Consumo | Radar 126 mA | ESP32 y módem (8/12) |
-| Autonomía | — | Baterías nuevas en la UPS (noche del 8/12) |
-| Velocidad | — | Flotador entre dos marcas vs. radar (9/12) |
-
-## Base de datos
-
-- Columna generada `estado` y vista `Masi_estado_estacion` (EN LINEA / CAIDA, > 15 min sin datos).
-- Hay **datos que no son del arroyo** en la tabla (banco desde el 19/11, `-1` del año 2000 y del 20/11, trama de prueba del módem). No se borran hasta saber si la predicción lee esa tabla.
-
-## Documentación
-
-- Guía de armado: `P4_2doParcial/Guia_conexion_radar_FM02B.md/.pdf`. Plan de ensayos: `P4_2doParcial/Plan_de_ensayos.md` (todavía sin el de velocidad; está en el anexo A de la estructura).
-- Revisión externa: `docs/REVISION.md` (prompt al día; el repo se compartió el 1/12 con un amigo para que lo revise).
-- Datos privados fuera del repo (en `.gitignore`): planillas de notas, `prom.png`, capturas con datos de terceros.
+- PHP (`d=<epoch>,<distancia>`) por WiFi → módem → cola en la SD. PC (UDP) y página (HTTPS) por WiFi. Todo queda en `datos.csv` de la SD.
+- Credenciales, URL, IP de la PC y token: solo en `credenciales.h`, que **no está en el repo**; pedirlo al equipo para compilar (plantilla `credenciales_ejemplo.h`).
+- Página: https://hecvelaz.github.io/Sistema-de-adquisicion-y-monitoreo-de-nivel-P4/ (30 días). **El token de GitHub vence el 2027-01-19.**
+- BD: columna generada `estado` y vista `Masi_estado_estacion`. La tabla tiene **datos de banco que no son del arroyo** (desde el 19/11).

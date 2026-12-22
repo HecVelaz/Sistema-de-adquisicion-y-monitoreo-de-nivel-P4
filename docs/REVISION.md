@@ -21,8 +21,8 @@ Eres un **revisor técnico de sólo lectura** de este repositorio. Tu trabajo es
 Estación de monitoreo de nivel del arroyo Mburicaó (FIUNA, Ingeniería Mecatrónica). Comenzó en **Proyecto 3** (sólo software/electrónica) y continúa en **Proyecto 4**, que suma mecánica (montaje del sensor) e interfaz (página web).
 
 - **Hardware**: PCB V3 con ESP32-S3 + radar **Luda/POLIVIR FM02B** (80 GHz) por RS485 Modbus RTU a 115200, dirección 1 (registro `0x0001` = distancia en mm; `0x01F4` = velocidad filtrada) + RTC DS3231M + microSD + módem DTU GPRS por RS485.
-- **Firmware** (`Software/Firmware_Final`, ESP-IDF/PlatformIO): mide cada 5 min y guarda en la SD (`datos.csv`). **Store and Forward**: envía al servidor PHP por GPRS; si falla, por WiFi; si no, encola en la SD y reenvía después. También manda a una PC por UDP broadcast y a una página en GitHub Pages (`repository_dispatch`).
-- **Estado**: el 2.º parcial está entregado. La estación funciona sola en un banco de laboratorio desde el 20/11/2026: 98,0 % de disponibilidad en 7 días y 0 duplicados. Faltan los ensayos de exactitud sobre agua, cortes de red y de energía, consumo, autonomía y velocidad (7–10/12). **Final: 14/12/2026.**
+- **Firmware** (`Software/Firmware_Final`, ESP-IDF/PlatformIO): mide cada 5 min (la placa quedó con 2 min) y guarda en la SD (`datos.csv`). **Store and Forward**: envía al servidor PHP por WiFi; si falla, por GPRS; si no, encola en la SD y reenvía después. También manda a una PC por UDP broadcast y a una página en GitHub Pages (`repository_dispatch`).
+- **Estado**: el 2.º parcial está entregado. La estación funcionó en un banco de laboratorio del 20/11 al 6/12/2026 y ahora está apagada a propósito: 98,0 % de disponibilidad en 7 días y 0 duplicados. Autonomía con UPS ≥ 16 h 10 min. No se hicieron los ensayos de exactitud sobre agua, cortes de energía y velocidad; cortes de red y consumo quedaron incompletos. **Final: 23/12/2026.**
 - Las decisiones de alcance de `docs/DECISIONES.md` ya están acordadas, **no propongas revertirlas**: la mecánica se limita al montaje del sensor con su kit comercial, se demuestra en un banco de laboratorio (no en el arroyo) y quedan fuera caudal, calibración en todo el rango, predicción con IA, panel solar y certificación IP65.
 
 Dónde mirar:
@@ -53,4 +53,4 @@ Agrupa los hallazgos por área y ordénalos por severidad:
 - **Importante**: afecta la confiabilidad, el mantenimiento o la evaluación de la cátedra.
 - **Menor**: estilo, documentación, prolijidad.
 
-Para cada hallazgo: `ruta:línea`, qué pasa, un escenario concreto en que falla y qué recomiendas. Distingue lo que verificaste leyendo el código de lo que es una suposición. Termina con las **5 prioridades** antes de la presentación final del 14/12.
+Para cada hallazgo: `ruta:línea`, qué pasa, un escenario concreto en que falla y qué recomiendas. Distingue lo que verificaste leyendo el código de lo que es una suposición. Termina con las **5 prioridades** antes de la presentación final del 23/12.

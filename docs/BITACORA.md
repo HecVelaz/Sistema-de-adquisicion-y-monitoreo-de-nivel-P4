@@ -2,6 +2,22 @@
 
 Registro por fecha de lo hecho en cada sesión. El estado actual está en `docs/ESTADO.md`; lo que falta, en `docs/PENDIENTES.md`.
 
+## 2026-12-22 — Repositorio al día para la presentación final (23/12)
+
+### Hecho
+
+- **La presentación final es el 23/12/2026** (antes figuraba el 14/12). Se actualizaron README, `ESTADO.md`, `PENDIENTES.md`, `REVISION.md` y la estructura de la presentación para que un compañero pueda usar el repo como base.
+- **La estación está apagada a propósito** (confirmado por el usuario): que la página muestre CAÍDA es lo esperado.
+- **Prueba de autonomía de la UPS**: el último dato en la página es del **6/12 06:44** (id 3946). Desde el 5/12 14:34 son **16 h 10 min y 486 de 486 lecturas**, sin huecos. No está registrado si terminó por batería agotada o porque se apagó: se informa como **≥ 16 h 10 min**.
+- En esa prueba, con el blanco quieto (5/12 15:48 → 6/12 06:44, 449 lecturas): distancia 0,940–0,947 m, media 0,943 m, desviación 2,1 mm; señal mediana 18 dB. Es repetibilidad, **no** exactitud (sin referencia de cinta).
+- Velocidad: picos de ±0,15–0,27 m/s con el blanco quieto hasta las 20:22 del 5/12; después, 0,000 hasta el final.
+- **Copia de los datos de la página** en `documentos/Evidencias_Pruebas/datos/lecturas_pagina_20nov_06dic.csv` (3637 lecturas, 0 duplicados): la rama `datos` borra lo que tiene más de 30 días en cuanto llega una lectura nueva.
+
+### Observaciones
+
+- **Los ensayos previstos del 7/12 al 10/12 no se hicieron** (confirmado por el usuario). Tampoco hay informe final ni diapositivas en el repo.
+- El firmware compila (`pio run`, sin cargar). No se probó nada en la placa.
+
 ## 2026-12-05 — Firmware WiFi primero + módem de respaldo, cada 2 min
 
 ### Hecho
@@ -11,6 +27,34 @@ Registro por fecha de lo hecho en cada sesión. El estado actual está en `docs/
 - Comprobado por el puerto serie: conecta a "FIUNA" (RSSI −56/−60 dBm), sincroniza el RTC por NTP y se alinea con los slots. Slot 14:30:00 (id 3459): SD ✓, PC ✓, **PHP HTTP 200 OK por WiFi**, página ✓.
 - **El radar no respondió** en ningún intento ("Sin respuesta del radar (reg 0x0001)") → se envió `-1`. Hay que revisar los 12 V y el RS485 (J3).
 - El módem no se probó: con WiFi presente no se usa el respaldo.
+- Confirmado en la base de datos del servidor: llegan filas cada 2 min (al principio se miró por error otra base, que mostraba cada 5 min).
+
+### Prueba de autonomía de la UPS (resultado en la entrada del 22/12)
+
+- **Inicio: 5/12 14:34** (id 3461), estación alimentada solo por la UPS, medición cada 2 min. Fin = hora del último dato (±2 min); confirmar con la SD.
+- Seguimiento por la página (`datos.json`) cada 30 min:
+
+| Hora | id | Tiempo con UPS | Lecturas desde 14:34 | Distancia / señal |
+| --- | --- | --- | --- | --- |
+| 15:18 | 3483 | 44 min | 23 de 23 | 0,394 m / 4 dB |
+| 15:48 | 3498 | 74 min | 38 de 38 | 0,945 m / 19 dB |
+| 16:18 | 3513 | 104 min | 53 de 53 | 0,946 m / 19 dB |
+| 16:48 | 3528 | 134 min | 68 de 68 | 0,946 m / 18 dB |
+| 17:18 | 3543 | 164 min | 83 de 83 | 0,946 m / 18 dB |
+| 17:48 | 3558 | 194 min | 98 de 98 | 0,947 m / 18 dB |
+| 18:18 | 3573 | 224 min | 113 de 113 | 0,947 m / 18 dB |
+| 18:48 | 3588 | 254 min | 128 de 128 | 0,947 m / 18 dB |
+| 19:18 | 3603 | 284 min | 143 de 143 | 0,947 m / 18 dB |
+| 19:48 | 3618 | 314 min | 158 de 158 | 0,947 m / 18 dB |
+
+- Al empezar, el radar medía **0,393 m con 3–4 dB** (apuntaba a algo cercano, no al blanco). Entre 15:36 y 15:48 se reacomodó: desde ahí **0,945 m y 19 dB**. El consumo pudo variar un poco en ese cambio.
+- Falta anotar qué cargas estaban en la UPS (radar, módem, ESP32) y el estado de las baterías al empezar.
+
+### Datos de la página revisados
+
+- **Sin datos del 2/12 17:02 al 5/12 14:22** (~3 días): ver en la SD si la estación siguió midiendo.
+- 1/12 21:10 – 2/12 12:20: distancia 0,197 m con 4–11 dB (el radar apuntaba a otra cosa).
+- Velocidad: picos de ±0,16 m/s con el blanco quieto (ruido ya conocido).
 
 ### Observaciones
 
